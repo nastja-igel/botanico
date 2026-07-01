@@ -1,0 +1,134 @@
+/* ============ HERO ============ */
+.hero{
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-media{
+  position:absolute; inset: -4% -4% -4% -4%;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.08);
+}
+.hero-media.kb-play{
+  animation: kenBurns 26s ease-in-out infinite alternate;
+}
+@keyframes kenBurns{
+  0%{ transform: scale(1.08) translate(0,0); }
+  100%{ transform: scale(1.18) translate(-1.5%, -1.5%); }
+}
+.hero-scrim{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(20,22,16,.42) 0%, rgba(20,22,16,.28) 40%, rgba(20,22,16,.55) 100%);
+}
+.hero-content{
+  position:relative; z-index:2;
+  text-align:center;
+  color:#fff;
+  padding: 0 24px;
+}
+.hero-title{
+  font-size: clamp(56px, 11vw, 148px);
+  letter-spacing: .12em;
+  color:#fff;
+  line-height: .95;
+}
+.hero-sub{
+  margin-top: 22px;
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: .06em;
+  font-size: clamp(14px, 1.4vw, 17px);
+  text-transform: uppercase;
+  color: rgba(255,255,255,.92);
+}
+.hero-content .btn{ margin-top: 40px; }
+
+/* ============ PHILOSOPHY ============ */
+.philosophy{ background: var(--sand); }
+
+/* ============ FEATURED EXPERIENCES ============ */
+.featured{ background: var(--paper); }
+.exp-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.exp-card{ display:block; }
+.exp-card-img{ aspect-ratio: 4/5; }
+.exp-card-body{ padding-top: 22px; }
+.exp-card-body h3{ font-size: 24px; margin: 8px 0 10px; transition: color .3s ease; }
+.exp-card-body p{ font-size: 14px; color: var(--ink-soft); }
+.exp-card:hover .exp-card-body h3{ color: var(--gold); }
+
+/* ============ PLANT TO PERFUME ============ */
+.p2p{ background: var(--sand-deep); }
+.p2p-story{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1360px;
+  margin: 40px auto 0;
+  padding: 0 var(--gutter);
+  gap: 60px;
+}
+.p2p-visual{
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.p2p-illustration{
+  width: min(360px, 70vw);
+  height: auto;
+  color: var(--green);
+}
+.p2p-stage{
+  opacity: 0;
+  transform: scale(.92);
+  transform-origin: center;
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.p2p-stage.active{ opacity: 1; transform: scale(1); }
+
+.p2p-steps{ display:flex; flex-direction:column; }
+.p2p-step{
+  min-height: 78vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  opacity: .28;
+  transition: opacity .6s var(--ease);
+  max-width: 420px;
+}
+.p2p-step.active{ opacity: 1; }
+.p2p-num{
+  font-family: var(--serif); font-size: 15px; color: var(--gold); letter-spacing:.1em; margin-bottom:14px; display:block;
+}
+.p2p-step h3{ font-size: clamp(26px,3vw,34px); margin-bottom: 16px; }
+.p2p-step p{ color: var(--ink-soft); font-size: 15.5px; }
+
+/* ============ VALENCIA BAND ============ */
+.valencia-band{ background: var(--sand); }
+.valencia-img{ aspect-ratio: 4/5; }
+
+/* ============ JOURNAL PREVIEW ============ */
+.journal-preview{ background: var(--paper); }
+.journal-card-img{ aspect-ratio: 5/4; }
+.journal-card h3{ margin-top: 6px; transition: color .3s ease; }
+.journal-card:hover h3{ color: var(--gold); }
+
+/* ============ CTA BAND ============ */
+.cta-band{
+  background: var(--green-deep);
+  padding: clamp(80px,10vw,140px) 0;
+}
+
+@media (max-width: 980px){
+  .exp-grid{ grid-template-columns: 1fr; }
+  .p2p-story{ grid-template-columns: 1fr; }
+  .p2p-visual{ position: relative; height: 60vh; top:auto; }
+  .p2p-step{ min-height: auto; padding: 40px 0; opacity: 1; }
+}
